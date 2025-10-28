@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Magna Money | Commercial Finance Enquiry Form</title>
+
+  <!-- Lato font -->
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --charcoal:#1C1C1C;
+      --gold:#C6A76B;
+      --white:#FFFFFF;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;padding:0}
+    body{
+      font-family:"Lato",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:var(--charcoal);
+      color:var(--white);
+      padding:24px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      margin:0 auto;
+      text-align:center;
+    }
+
+    /* Header / Brand */
+    .logo{
+      display:block;
+      margin:10px auto 12px;
+      max-width:180px;
+    }
+    .title{font-weight:700;font-size:22px;margin-top:8px;text-align:center}
+    .subtitle{color:var(--gold);font-weight:400;margin-top:6px;text-align:center}
+    .website-line{color:var(--gold);font-weight:600;margin-top:6px;font-size:14px;text-align:center}
+    .intro{color:var(--white);opacity:0.95;font-weight:300;margin:12px auto 18px;line-height:1.4;max-width:920px;text-align:center}
+
+    /* Form panel */
+    .form-panel{
+      text-align:left;
+      background:linear-gradient(180deg, rgba(29,30,32,0.95), rgba(29,30,32,0.9));
+      border-radius:12px;
+      padding:22px;
+      box-shadow:0 8px 30px rgba(0,0,0,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    h3.section{margin: 12px 0 12px; font-size:16px; color:var(--white); font-weight:700}
+    .subtext{font-size:13px;color:rgba(255,255,255,0.65);margin-top:6px}
+
+    .row{display:flex;gap:16px;flex-wrap:wrap}
+    .col{flex:1 1 280px;min-width:220px}
+    .field{margin-bottom:14px}
+    label{display:block;font-weight:400;margin-bottom:8px;color:var(--white)}
+
+    input[type="text"], input[type="email"], input[type="tel"], textarea, select{
+      width:100%;
+      padding:10px 12px;
+      border-radius:6px;
+      border:1px solid rgba(198,167,107,0.18);
+      background:rgba(255,255,255,0.02);
+      color:var(--white);
+      outline:none;
+      font-size:15px;
+    }
+    textarea{min-height:100px;resize:vertical}
+
+    .choice-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    .choice-item{display:flex;align-items:center;gap:10px;color:var(--white)}
+    .radio-row{display:flex;gap:12px;flex-wrap:wrap}
+    .small-note{font-size:13px;color:rgba(255,255,255,0.75)}
+
+    .submit-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+    .btn{background:var(--gold);color:var(--white);border:none;padding:12px 28px;border-radius:8px;font-weight:700;cursor:pointer;box-shadow:0 8px 22px rgba(198,167,107,0.12);font-size:16px}
+
+    .gdpr,.disclaimer{font-size:13px;color:rgba(255,255,255,0.72);background:rgba(255,255,255,0.02);padding:12px;border-radius:6px;margin-top:8px}
+
+    .hidden{display:none !important}
+
+    input:focus, textarea:focus, select:focus{box-shadow:0 0 0 3px rgba(198,167,107,0.08); border-color:var(--gold)}
+
+    .thankyou{text-align:center;padding:26px}
+    .thankyou h2{color:var(--gold);margin:0 0 8px}
+    .thankyou p{margin:0;color:rgba(255,255,255,0.9)}
+
+    @media (max-width:820px){
+      .choice-list{grid-template-columns:1fr}
+      .row{flex-direction:column}
+      .logo{max-width:200px}
+    }
+
+    @media (max-width:640px){
+      .field{margin-bottom:10px}
+      .col.field{min-width:100%;flex:1 1 100%}
+      label{margin-bottom:4px}
+      input,textarea,select{padding:8px 10px;font-size:15px}
+      .intro{margin-bottom:12px;text-align:left}
+      .logo{max-width:220px;margin:0 auto 10px;display:block}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <!-- permanently embedded logo -->
+    <img class="logo" src="https://magna-money-enquiry-form.neocities.org/Magna%20Money%20logo_full_colour.png" alt="Magna Money logo">
+
+    <div class="title">Commercial Finance Enquiry Form</div>
+    <div class="subtitle">The Commercial Finance Boutique – Bespoke, Collaborative &amp; Expert Funding Advisory</div>
+    <div class="website-line">www.magnamoney.co.uk</div>
+    <div class="intro">Please complete this short enquiry form so we can prepare for your consultation. This helps us tailor our advice and identify the best funding options for your business.</div>
+
+    <div class="form-panel" id="formPanel">
+      <form id="magnaForm" novalidate>
+
+        <!-- SECTION 1: Business & Contact Details -->
+        <h3 class="section">Section 1: Business &amp; Contact Details</h3>
+
+        <div class="field">
+          <label for="businessName">Business Name</label>
+          <input id="businessName" name="Business Name" type="text" required>
+        </div>
+
+        <div class="field">
+          <label for="companyReg">Registered Company Number (if applicable)</label>
+          <input id="companyReg" name="Company Registration Number" type="text" placeholder="e.g. 01234567">
+          <div class="subtext">If registered at Companies House — optional.</div>
+        </div>
+
+        <div class="row">
+          <div class="col field">
+            <label for="contactName">Contact Name</label>
+            <input id="contactName" name="Contact Name" type="text" required>
+          </div>
+          <div class="col field">
+            <label for="contactRole">Role within the Company</label>
+            <input id="contactRole" name="Contact Role" type="text" required>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col field">
+            <label for="email">Email Address</label>
+            <input id="email" name="Email Address" type="email" required>
+          </div>
+          <div class="col field">
+            <label for="phone">Phone Number</label>
+            <input id="phone" name="Phone Number" type="tel" required>
+          </div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.04);margin:12px 0">
+
+        <!-- SECTION 2: Business Finance Requirements -->
+        <h3 class="section">Section 2: Your Business Finance Requirements</h3>
+
+        <div class="field">
+          <label>Type of Finance Required (select all that apply)</label>
+          <div class="choice-list">
+            <label class="choice-item"><input type="checkbox" name="FinanceType" value="Unsecured Loan"> Unsecured Loan</label>
+            <label class="choice-item"><input type="checkbox" name="FinanceType" value="Secured Loan"> Secured loan against property or assets</label>
+            <label class="choice-item"><input type="checkbox" name="FinanceType" value="HMRC Loan"> HMRC Loan</label>
+            <label class="choice-item"><input type="checkbox" name="FinanceType" value="MCA"> Merchant Cash Advance (MCA)</label>
+            <label class="choice-item"><input type="checkbox" name="FinanceType" value="Invoice Finance"> Invoice Finance</label>
+            <label class="choice-item"><input type="checkbox" name="FinanceType" value="Asset Finance"> Asset Finance</label>
+            <label class="choice-item"><input type="checkbox" name="FinanceType" value="Commercial Mortgage"> Commercial Mortgage</label>
+            <label class="choice-item"><input type="checkbox" name="FinanceType" value="Bridging Loan"> Bridging Loan</label>
+            <label class="choice-item"><input type="checkbox" name="FinanceType" value="Development Finance"> Development Finance</label>
+            <label class="choice-item"><input type="checkbox" name="FinanceType" value="Credit Insurance"> Credit Insurance</label>
+            <label class="choice-item"><input type="checkbox" name="FinanceType" value="Not Sure"> Not sure / Need guidance</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="estimatedFunding">Estimated funding requirement (£)</label>
+          <input id="estimatedFunding" name="Estimated Funding Requirement" type="text" placeholder="e.g. 250000">
+          <div class="subtext">This helps us understand the scale of support you're seeking — a ballpark figure is fine.</div>
+        </div>
+
+        <div class="field">
+          <label for="useOfFunds">Intended use of funds</label>
+          <textarea id="useOfFunds" name="Intended Use of Funds" placeholder="Brief description"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="timeframe">Timeframe / Urgency</label>
+          <select id="timeframe" name="Timeframe/Urgency" required>
+            <option value="">Please choose...</option>
+            <option>ASAP</option>
+            <option>Within 1 month</option>
+            <option>1–3 months</option>
+            <option>Just exploring options</option>
+          </select>
+        </div>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.04);margin:12px 0">
+
+        <!-- SECTION 3: Financial Overview -->
+        <h3 class="section">Section 3: Financial Overview</h3>
+
+        <div class="field">
+          <label>Do you know your annual turnover for the last financial year (as filed at Companies House or on your latest self-assessment)?</label>
+          <div class="radio-row">
+            <label class="choice-item"><input type="radio" name="KnowLastTurnover" value="Yes"> Yes</label>
+            <label class="choice-item"><input type="radio" name="KnowLastTurnover" value="No"> No</label>
+            <label class="choice-item"><input type="radio" name="KnowLastTurnover" value="Unsure"> Unsure</label>
+          </div>
+        </div>
+
+        <div id="lastTurnoverBlock" class="hidden">
+          <div class="field">
+            <label for="lastTurnover">What was your company’s annual turnover in the most recent financial year? (£)</label>
+            <input id="lastTurnover" name="Last Turnover" type="text" placeholder="Estimate if unsure">
+            <div class="subtext">If unsure, an estimate is fine — helps us match you to lenders.</div>
+          </div>
+
+          <div class="field">
+            <label>Did the business make a profit in that year?</label>
+            <div class="radio-row">
+              <label class="choice-item"><input type="radio" name="ProfitLastYear" value="Yes"> Yes</label>
+              <label class="choice-item"><input type="radio" name="ProfitLastYear" value="No"> No</label>
+              <label class="choice-item"><input type="radio" name="ProfitLastYear" value="Unsure"> Unsure</label>
+            </div>
+          </div>
+
+          <div id="profitAmountBlock" class="hidden field">
+            <label for="profitAmount">If yes / unsure — how much profit? (£)</label>
+            <input id="profitAmount" name="Profit Amount" type="text" placeholder="Estimate if unsure">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Do you know your turnover for the current financial year to date?</label>
+          <div class="radio-row">
+            <label class="choice-item"><input type="radio" name="KnowCurrentTurnover" value="Yes"> Yes</label>
+            <label class="choice-item"><input type="radio" name="KnowCurrentTurnover" value="No"> No</label>
+            <label class="choice-item"><input type="radio" name="KnowCurrentTurnover" value="Unsure"> Unsure</label>
+          </div>
+        </div>
+
+        <div id="currentTurnoverBlock" class="hidden">
+          <div class="field">
+            <label for="currentTurnover">What is your expected/actual turnover for the current financial year to date? (£)</label>
+            <input id="currentTurnover" name="Current Turnover" type="text" placeholder="Estimate if unsure">
+          </div>
+
+          <div class="field">
+            <label>Do you expect the business to make a profit this year?</label>
+            <div class="radio-row">
+              <label class="choice-item"><input type="radio" name="ExpectProfitThisYear" value="Yes"> Yes</label>
+              <label class="choice-item"><input type="radio" name="ExpectProfitThisYear" value="No"> No</label>
+              <label class="choice-item"><input type="radio" name="ExpectProfitThisYear" value="Unsure"> Unsure</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- MOVED: Accounts & bank statements (after turnover blocks) -->
+        <div class="field">
+          <label>Are company accounts / bank statements available on request?</label>
+          <div class="radio-row">
+            <label class="choice-item"><input type="radio" name="AccountsAvailable" value="Yes"> Yes</label>
+            <label class="choice-item"><input type="radio" name="AccountsAvailable" value="No"> No</label>
+            <label class="choice-item"><input type="radio" name="AccountsAvailable" value="Unsure"> Unsure</label>
+          </div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.04);margin:12px 0">
+
+        <!-- SECTION 4: Trading History & Home Ownership -->
+        <h3 class="section">Section 4: Trading History & Home Ownership</h3>
+
+        <div class="field">
+          <label for="tradingLength">How long has your business been trading?</label>
+          <select id="tradingLength" name="HowLongTrading">
+            <option value="">Please choose...</option>
+            <option>Not yet trading (brand new startup)</option>
+            <option>Under 6 months</option>
+            <option>6–12 months</option>
+            <option>1–2 years</option>
+            <option>2–3 years</option>
+            <option>3–4 years</option>
+            <option>4–5 years</option>
+            <option>5+ years</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Residential Home Address</label>
+          <input name="HomeStreet" placeholder="Street / Building">
+          <div style="height:8px"></div>
+          <input name="HomeCity" placeholder="City / Town">
+          <div style="height:8px"></div>
+          <input name="HomePostcode" placeholder="Postcode">
+        </div>
+
+        <div class="field">
+          <label>Are you a homeowner?</label>
+          <div class="radio-row">
+            <label class="choice-item"><input type="radio" name="Homeowner" value="Yes"> Yes</label>
+            <label class="choice-item"><input type="radio" name="Homeowner" value="No"> No</label>
+          </div>
+        </div>
+
+        <div id="homeownerBlock" class="hidden">
+          <div class="field">
+            <label for="homeValue">Estimated current value of your home (£)</label>
+            <input id="homeValue" name="Home Value" type="text" placeholder="Estimate if unsure">
+          </div>
+
+          <div class="field">
+            <label>Does the property have a mortgage?</label>
+            <div class="radio-row">
+              <label class="choice-item"><input type="radio" name="HomeMortgage" value="Yes"> Yes</label>
+              <label class="choice-item"><input type="radio" name="HomeMortgage" value="No"> No</label>
+            </div>
+          </div>
+
+          <div id="mortgageDetails" class="hidden">
+            <div class="field"><label for="mortgageProvider">Who is your mortgage provider?</label><input id="mortgageProvider" name="Mortgage Provider" type="text"></div>
+            <div class="field"><label for="mortgageBalance">Estimated redemption / outstanding balance (£)</label><input id="mortgageBalance" name="Mortgage Balance" type="text" placeholder="Estimate if unsure"></div>
+          </div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.04);margin:12px 0">
+
+        <!-- SECTION 5: Assets & Credit -->
+        <h3 class="section">Section 5: Assets &amp; Credit</h3>
+
+        <div class="field">
+          <label>Do you own any other property or assets that could be used to secure a loan?</label>
+          <div class="radio-row">
+            <label class="choice-item"><input type="radio" name="OtherAssets" value="Yes"> Yes</label>
+            <label class="choice-item"><input type="radio" name="OtherAssets" value="No"> No</label>
+          </div>
+        </div>
+
+        <div id="otherAssetsBlock" class="hidden field">
+          <label for="otherAssetsDetails">If yes — please provide any relevant information of your property and/or assets</label>
+          <textarea id="otherAssetsDetails" name="Other Assets Details" placeholder="Address, estimated value, lender details, notes"></textarea>
+        </div>
+
+        <div class="field">
+          <label>Are you aware of any potential personal or business credit issues (e.g. missed payments, CCJs)?</label>
+          <div class="radio-row">
+            <label class="choice-item"><input type="radio" name="CreditIssues" value="Yes"> Yes</label>
+            <label class="choice-item"><input type="radio" name="CreditIssues" value="No"> No</label>
+            <label class="choice-item"><input type="radio" name="CreditIssues" value="Not Sure"> Not Sure</label>
+          </div>
+        </div>
+
+        <div id="creditIssuesBlock" class="hidden field">
+          <label for="creditIssuesMore">If yes — please provide more information</label>
+          <textarea id="creditIssuesMore" name="Credit Issues Details" placeholder="Brief description and dates if possible"></textarea>
+        </div>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.04);margin:12px 0">
+
+        <!-- SECTION 6: Final Details -->
+        <h3 class="section">Section 6: Final Details</h3>
+
+        <div class="row">
+          <div class="col field">
+            <label for="contactMethod">Preferred contact method</label>
+            <select id="contactMethod" name="Preferred Contact Method">
+              <option value="">Please choose...</option>
+              <option>Phone</option>
+              <option>Email</option>
+              <option>Zoom / Video Call</option>
+            </select>
+          </div>
+
+          <div class="col field">
+            <label for="bestTime">Best time to contact</label>
+            <select id="bestTime" name="Best Time to Contact">
+              <option value="">Please choose...</option>
+              <option>Morning</option>
+              <option>Afternoon</option>
+              <option>Evening</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="anythingElse">Anything else you'd like to share?</label>
+          <textarea id="anythingElse" name="Anything Else" placeholder="Any background or context that helps us understand your requirement"></textarea>
+        </div>
+
+        <div class="field gdpr">
+          <strong>Data privacy notice</strong>
+          <div style="height:8px"></div>
+          We collect and process the personal information you provide to assess and progress your finance enquiry. We will handle your data in line with our privacy policy and applicable data protection laws.
+        </div>
+
+        <div class="consent-row">
+          <label style="display:inline-flex;align-items:center;gap:8px">
+            <input id="marketingConsent" type="checkbox" name="MarketingConsent" value="Yes"> 
+            <span style="font-size:14px">I would like to receive marketing communications from Magna Money about products and services. (You can unsubscribe at any time.)</span>
+          </label>
+        </div>
+
+        <div class="field disclaimer">
+          <strong>Disclaimer</strong>
+          <div style="height:8px"></div>
+          Magna Money is an independent commercial finance broker and not a lender. All finance is subject to status and lender acceptance. Information provided on this form is for enquiry purposes only.
+        </div>
+
+        <div class="submit-row">
+          <button class="btn" type="submit">Submit Enquiry</button>
+        </div>
+
+      </form>
+
+      <!-- Thank-you panel (shown after submit) -->
+      <div id="thankyou" class="thankyou hidden" aria-hidden="true">
+        <h2>Thanks — we’ve received your enquiry</h2>
+        <p>A member of the Magna Money team will review your details and contact you shortly. <br>
+        You can now <a id="calendlyLink" href="https://calendly.com/andrew-crutchley-magnamoney/30min" target="_blank" style="color:var(--gold)">book an appointment</a> (optional).</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ---------- Conditional toggle helper ---------- */
+    function toggler(radioName, blockId){
+      document.querySelectorAll('input[name="'+radioName+'"]').forEach(r=>{
+        r.addEventListener('change', function(e){
+          const el = document.getElementById(blockId);
+          if(!el) return;
+          el.classList.toggle('hidden', e.target.value !== 'Yes');
+        });
+      });
+    }
+
+    // Setup conditionals
+    toggler('KnowLastTurnover','lastTurnoverBlock');
+    toggler('ProfitLastYear','profitAmountBlock');
+    toggler('KnowCurrentTurnover','currentTurnoverBlock');
+    toggler('Homeowner','homeownerBlock');
+    toggler('HomeMortgage','mortgageDetails');
+    toggler('OtherAssets','otherAssetsBlock');
+    toggler('CreditIssues','creditIssuesBlock');
+
+    /* ---------- Form submit (preview mode) ---------- */
+    const form = document.getElementById('magnaForm');
+    const thankyou = document.getElementById('thankyou');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      // basic native validation
+      if(!form.checkValidity()){
+        form.reportValidity();
+        return;
+      }
+
+      // show thank you (preview) — no external POST by default
+      form.style.display = 'none';
+      thankyou.classList.remove('hidden');
+      thankyou.setAttribute('aria-hidden','false');
+
+      // If you want an automatic redirect to Calendly, uncomment below:
+      // setTimeout(()=>{ window.location.href = 'https://calendly.com/andrew-crutchley-magnamoney/30min'; }, 1600);
+    });
+
+    /* ---------- Optional: smooth focus on visible fields (small UX nicety) ---------- */
+    document.querySelectorAll('input[type=radio]').forEach(r=>{
+      r.addEventListener('change', ()=>{ setTimeout(()=>{ /* small delay so DOM classes update */ }, 20); });
+    });
+
+    /* ---------- NOTE: To enable saving submissions to Google Sheets or to send emails:
+         - Deploy a Google Apps Script Web App (or any endpoint) and set APPS_SCRIPT_URL below,
+           then POST the form JSON there inside the submit handler above.
+         - I left that out so this preview is entirely self-contained and safe to upload. ---------- */
+
+  </script>
+</body>
+</html>
